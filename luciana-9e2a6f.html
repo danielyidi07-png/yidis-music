@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<!--
+  PLANTILLA MAESTRA · Espacio de estudiante · Yidi's Music (estilo Contemporáneo)
+  No editar a mano por estudiante. Se genera con generar.js desde datos-estudiantes.json.
+  Tokens: Espacio de Luciana · Yidi's Music Luciana Luciana Ardila L Guitarra
+          🎸 Iniciación junio 2026  ¡Hola, Luci! Cuando practiques, está pendiente de poner bien los dedos en la guitarra. Y practica todos los días.
+                <div class="b">
+        <div class="ix">I</div>
+        <div class="bn">Mecánica</div>
+        <div class="bm">10 min/día</div>
+        <ul>
+        <li>Hacer ejercicios 1 y 2</li>
+        </ul>
+      </div>
+      <div class="b">
+        <div class="ix">II</div>
+        <div class="bn">Repertorio</div>
+        <div class="bm">20 min/día</div>
+        <ul>
+        <li>Practicar acordes Mi menor, Do mayor, Sol mayor y Re mayor</li>
+        </ul>
+      </div>       <div class="rr">
+        <div class="rn">Zombie (The Cranberries)</div>
+        <div class="meter"><i style="width:55%;background:var(--amber)"></i></div>
+        <div class="st">En proceso</div>
+      </div>       <div class="he">
+        <div class="d">24 jun</div>
+        <div class="c"><div><span class="k">Mecánica</span>Ejercicios 1, 2, 2-3 y 3-4</div><div><span class="k">Algo nuevo</span>Punteo de Zombie (The Cranberries)</div><div><span class="k">Tarea</span>Practicar el punteo de Zombie. Video de referencia en YouTube.</div></div>
+      </div>
+      <div class="he">
+        <div class="d">10 jun</div>
+        <div class="c"><div><span class="k">Mecánica</span>Ejercicios 1 y 2 de calentamiento</div></div>
+      </div>
+      <div class="he">
+        <div class="d">2 jun</div>
+        <div class="c"><div><span class="k">Mecánica</span>Postura, cómo sostener la guitarra y la púa; nombre de las 6 cuerdas al aire</div><div><span class="k">Algo nuevo</span>Primer acercamiento al pulso con metrónomo lento</div><div><span class="k">Tarea</span>Reconocer las cuerdas al aire y empezar a pisar Mi menor y Do mayor</div></div>
+      </div> luciana-9e2a6f 36dbd0f1-debb-80a1-9ba7-f182d72bc190
+  El chuleo de práctica se guarda en el navegador del estudiante y (si el puente
+  /api/practica está activo) se registra en la base Prácticas de Notion.
+  COBROS / PAGOS: nunca se renderizan aquí.
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Espacio de Luciana · Yidi's Music</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a1120; --bg2:#0e1830; --card:#101b31; --card2:#15213b;
+    --line:rgba(196,210,236,.10); --line2:rgba(196,210,236,.18);
+    --gold:#e0b069; --goldsoft:rgba(224,176,105,.12); --goldline:rgba(224,176,105,.3);
+    --text:#eef2fb; --muted:#9aa6c0; --muted2:#697590;
+    --green:#6cc6a0; --amber:#e0b069; --red:#d9756e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.55;
+    background:radial-gradient(820px 420px at 78% -10%, rgba(150,180,235,.18) 0%, rgba(150,180,235,0) 58%), var(--bg);
+    min-height:100vh;-webkit-font-smoothing:antialiased}
+  .cinzel{font-family:'Cinzel',serif}
+  .wrap{max-width:760px;margin:0 auto;padding:26px 24px 70px}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px}
+  .lock{display:flex;align-items:center;gap:11px}
+  .horns{width:30px;height:30px}
+  .lock b{font-family:'Cinzel',serif;font-weight:600;font-size:14px;letter-spacing:.13em;text-transform:uppercase}
+  .top .loc{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);font-weight:500}
+  .hero{display:flex;gap:24px;align-items:flex-end;margin-bottom:14px}
+  .disc{width:120px;height:120px;flex-shrink:0;border-radius:18px;position:relative;overflow:hidden;
+    background:linear-gradient(150deg,#1d2b4a,#0c1426);border:1px solid var(--line2);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .disc .mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:'Cinzel',serif;font-size:60px;color:var(--gold)}
+  .hero .info{flex:1}
+  .hero .kick{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+  .hero h1{font-family:'Cinzel',serif;font-weight:600;font-size:50px;line-height:1;margin-bottom:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:12.5px;font-weight:500;padding:5px 12px;border-radius:8px;background:var(--card);border:1px solid var(--line2)}
+  .chip.g{background:var(--goldsoft);border-color:var(--goldline);color:var(--gold)}
+  .sec{margin-top:42px}
+  .sh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+  .sh h2{font-family:'Cinzel',serif;font-weight:600;font-size:19px}
+  .sh span{font-size:12px;color:var(--muted2);font-weight:500;letter-spacing:.04em}
+  /* práctica */
+  .track{display:flex;gap:8px}
+  .day{flex:1;min-width:0;background:var(--card);border:1px solid var(--line2);border-radius:13px;
+    padding:11px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:var(--muted);
+    transition:transform .12s, background .15s, border-color .15s;font-family:inherit}
+  .day:hover{transform:translateY(-2px)}
+  .day .dl{font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .day .dn{font-family:'Cinzel',serif;font-size:17px;font-weight:600}
+  .day.on{background:var(--goldsoft);border-color:var(--gold);color:var(--gold)}
+  .day.on .dn{color:var(--gold)}
+  .day.today{box-shadow:inset 0 0 0 1px var(--goldline)}
+  .day.future{opacity:.32;pointer-events:none}
+  .day .chk{font-size:11px;height:13px;line-height:1;opacity:0;transition:opacity .15s}
+  .day.on .chk{opacity:1}
+  .trackfoot{margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .streak{font-size:13.5px;font-weight:600;color:var(--gold)}
+  .trackfoot .hintx{font-size:12.5px;color:var(--muted2)}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+  .b{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px}
+  .b .ix{font-family:'Cinzel',serif;font-size:12px;color:var(--gold)}
+  .b .bn{font-weight:700;font-size:16.5px;margin:3px 0 2px;letter-spacing:-.01em}
+  .b .bm{font-size:11.5px;color:var(--muted2);font-weight:500;margin-bottom:11px}
+  .b ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .b li{font-size:13.5px;color:#dbe2f1;padding-left:14px;position:relative;line-height:1.4}
+  .b li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.8}
+  .creed{margin-top:14px;background:var(--goldsoft);border:1px solid var(--goldline);border-radius:12px;
+    padding:11px 16px;font-size:13.5px;color:#f0dcb6;font-weight:500;text-align:center}
+  .rep{display:flex;flex-direction:column}
+  .rr{display:flex;align-items:center;gap:14px;padding:13px 2px;border-bottom:1px solid var(--line)}
+  .rr:last-child{border-bottom:none}
+  .rr .rn{font-weight:600;font-size:16px;flex:1;letter-spacing:-.01em}
+  .rr .meter{width:84px;height:6px;border-radius:6px;background:rgba(196,210,236,.1);overflow:hidden;flex-shrink:0}
+  .rr .meter i{display:block;height:100%;border-radius:6px}
+  .rr .st{font-size:12px;color:var(--muted);min-width:78px;text-align:right;font-weight:500}
+  .hl{display:flex;flex-direction:column;gap:10px}
+  .he{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:62px 1fr;gap:14px}
+  .he .d{font-family:'Cinzel',serif;font-size:12px;color:var(--gold);padding-top:2px}
+  .he .c > div{font-size:14px;margin-top:3px;color:#dbe2f1}
+  .he .c .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin-right:7px;font-weight:600}
+  .nota{margin-top:46px;background:linear-gradient(135deg,var(--card2),var(--card));
+    border:1px solid var(--line2);border-left:3px solid var(--gold);border-radius:16px;padding:24px 26px}
+  .nota p{font-size:19px;line-height:1.5;font-weight:500;letter-spacing:-.01em}
+  .nota .by{margin-top:12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);font-weight:600}
+  .foot{margin-top:46px;text-align:center;font-size:12.5px;color:var(--muted2);font-weight:500}
+  @media(max-width:600px){.hero h1{font-size:38px}.disc{width:96px;height:96px}.disc .mono{font-size:46px}
+    .day .dl{font-size:9px}.he{grid-template-columns:54px 1fr;gap:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="lock">
+      <svg class="horns" viewBox="0 0 48 48" fill="none" stroke="var(--gold)" stroke-width="2.4" stroke-linecap="round">
+        <path d="M19 30 C 9 24, 7 13, 12 7 C 13 14, 17 19, 22 22"/>
+        <path d="M29 30 C 39 24, 41 13, 36 7 C 35 14, 31 19, 26 22"/>
+        <path d="M19 30 q5 5 10 0" stroke-width="2"/>
+      </svg>
+      <b>Yidi's Music</b>
+    </div>
+    <div class="loc">Academia · Barranquilla</div>
+  </div>
+
+  <div class="hero">
+    <div class="disc"><div class="mono">L</div></div>
+    <div class="info">
+      <div class="kick">Espacio del estudiante</div>
+      <h1>Luciana</h1>
+      <div class="chips">
+        <span class="chip g">🎸 Guitarra</span>
+        <span class="chip">Nivel Iniciación</span>
+        <span class="chip">Desde junio 2026</span>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><h2>Mi práctica</h2><span>marca los días que practicaste</span></div>
+    <div class="track" id="track"></div>
+    <div class="trackfoot">
+      <span class="streak" id="streak">0 / 7 días</span>
+      <span class="hintx">Tu racha se reinicia cada lunes. ¡A no romper la cadena! 🔗</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><h2>Tu semana</h2><span>mecánica · repertorio · algo nuevo</span></div>
+    <div class="grid3">
+      <div class="b">
+        <div class="ix">I</div>
+        <div class="bn">Mecánica</div>
+        <div class="bm">10 min/día</div>
+        <ul>
+        <li>Hacer ejercicios 1 y 2</li>
+        </ul>
+      </div>
+      <div class="b">
+        <div class="ix">II</div>
+        <div class="bn">Repertorio</div>
+        <div class="bm">20 min/día</div>
+        <ul>
+        <li>Practicar acordes Mi menor, Do mayor, Sol mayor y Re mayor</li>
+        </ul>
+      </div>
+    </div>
+    <div class="creed">🔥 No busques perfección, busca constancia</div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><h2>Mi repertorio</h2><span>🟢 lista · 🟡 en proceso · 🔴 cruda</span></div>
+    <div class="rep">
+      <div class="rr">
+        <div class="rn">Zombie (The Cranberries)</div>
+        <div class="meter"><i style="width:55%;background:var(--amber)"></i></div>
+        <div class="st">En proceso</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><h2>Historial de clases</h2><span>de la más reciente a la más antigua</span></div>
+    <div class="hl">
+      <div class="he">
+        <div class="d">24 jun</div>
+        <div class="c"><div><span class="k">Mecánica</span>Ejercicios 1, 2, 2-3 y 3-4</div><div><span class="k">Algo nuevo</span>Punteo de Zombie (The Cranberries)</div><div><span class="k">Tarea</span>Practicar el punteo de Zombie. Video de referencia en YouTube.</div></div>
+      </div>
+      <div class="he">
+        <div class="d">10 jun</div>
+        <div class="c"><div><span class="k">Mecánica</span>Ejercicios 1 y 2 de calentamiento</div></div>
+      </div>
+      <div class="he">
+        <div class="d">2 jun</div>
+        <div class="c"><div><span class="k">Mecánica</span>Postura, cómo sostener la guitarra y la púa; nombre de las 6 cuerdas al aire</div><div><span class="k">Algo nuevo</span>Primer acercamiento al pulso con metrónomo lento</div><div><span class="k">Tarea</span>Reconocer las cuerdas al aire y empezar a pisar Mi menor y Do mayor</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nota">
+    <p>“¡Hola, Luci! Cuando practiques, está pendiente de poner bien los dedos en la guitarra. Y practica todos los días.”</p>
+    <div class="by">— Tu profe Daniel</div>
+  </div>
+
+  <div class="foot">Yidi's Music · Cualquier duda durante la semana, me escribes 🎸</div>
+
+</div>
+
+<script>
+(function(){
+  var SLUG="luciana-9e2a6f", SID="36dbd0f1-debb-80a1-9ba7-f182d72bc190", NAME="Luciana";
+  var labels=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+  var now=new Date();
+  var dow=(now.getDay()+6)%7;            // 0 = lunes
+  var monday=new Date(now); monday.setHours(0,0,0,0); monday.setDate(now.getDate()-dow);
+  function iso(d){var m=(""+(d.getMonth()+1)).padStart(2,"0"),day=(""+d.getDate()).padStart(2,"0");return d.getFullYear()+"-"+m+"-"+day;}
+  var todayISO=iso(now);
+  var dates=[]; for(var i=0;i<7;i++){var d=new Date(monday); d.setDate(monday.getDate()+i); dates.push(d);}
+  var KEY="ym_prac_"+SLUG+"_"+iso(monday);
+  var state; try{state=JSON.parse(localStorage.getItem(KEY));}catch(e){state=null;}
+  if(!state||!Array.isArray(state)||state.length!==7) state=[false,false,false,false,false,false,false];
+  var cont=document.getElementById("track"), streak=document.getElementById("streak");
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function refresh(){streak.textContent=state.filter(Boolean).length+" / 7 días";}
+  function send(dateISO){
+    try{fetch("/api/practica",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({student:SID,name:NAME,date:dateISO,slug:SLUG})}).catch(function(){});}catch(e){}
+  }
+  dates.forEach(function(d,i){
+    var b=document.createElement("button");
+    var future=iso(d)>todayISO;
+    b.type="button";
+    b.className="day"+(state[i]?" on":"")+(iso(d)===todayISO?" today":"")+(future?" future":"");
+    b.innerHTML='<span class="dl">'+labels[i]+'</span><span class="dn">'+d.getDate()+'</span><span class="chk">✓</span>';
+    b.setAttribute("aria-pressed",state[i]?"true":"false");
+    if(!future) b.addEventListener("click",function(){
+      state[i]=!state[i]; save();
+      b.classList.toggle("on",state[i]); b.setAttribute("aria-pressed",state[i]?"true":"false");
+      if(state[i]) send(iso(d));
+      refresh();
+    });
+    cont.appendChild(b);
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
